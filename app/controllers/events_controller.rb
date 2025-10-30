@@ -7,7 +7,7 @@ class EventsController < ApplicationController
   end
 
   def destroy
-    #@event.destroy
+    @event.destroy
     redirect_to events_path, notice: 'Successfully deleted event.'
   end
 
