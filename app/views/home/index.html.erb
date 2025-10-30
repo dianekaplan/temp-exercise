@@ -10,7 +10,7 @@
       <% @events.each do |event| %>
         <tr>
           <td><%= event.performer %></td>
-          <td><%= event.when %></td>
+          <td><%= event.scheduled_at %></td>
           <td><%= event.content %></td>
         </tr>
       <% end %>

@@ -3,8 +3,8 @@ require 'rails_helper'
 RSpec.describe 'Events', type: :system do
   before do
     @events = {
-      future: FactoryBot.create(:event, when: DateTime.current + 1.week),
-      past: FactoryBot.create(:event, when: DateTime.current - 1.week)
+      future: FactoryBot.create(:event, scheduled_at: DateTime.current + 1.week),
+      past: FactoryBot.create(:event, scheduled_at: DateTime.current - 1.week)
     }
     @user = FactoryBot.create :user
     visit new_user_session_path
@@ -17,7 +17,7 @@ RSpec.describe 'Events', type: :system do
     it 'displays expected future event information' do
       visit events_path
       within 'table.future tbody tr' do
-        expect(page).to have_content(@events[:future].when.in_time_zone('Eastern Time (US & Canada)').strftime('%m/%d/%Y %I:%M %p'))
+        expect(page).to have_content(@events[:future].scheduled_at.in_time_zone('Eastern Time (US & Canada)').strftime('%m/%d/%Y %I:%M %p'))
         expect(page).to have_content(@events[:future].performer)
         expect(page).to have_content(@events[:future].content)
       end
@@ -26,7 +26,7 @@ RSpec.describe 'Events', type: :system do
     it 'displays expected past event information' do
       visit events_path
       within 'table.past tbody tr' do
-        expect(page).to have_content(@events[:past].when.in_time_zone('Eastern Time (US & Canada)').strftime('%m/%d/%Y %I:%M %p'))
+        expect(page).to have_content(@events[:past].scheduled_at.in_time_zone('Eastern Time (US & Canada)').strftime('%m/%d/%Y %I:%M %p'))
         expect(page).to have_content(@events[:past].performer)
         expect(page).to have_content(@events[:past].content)
       end

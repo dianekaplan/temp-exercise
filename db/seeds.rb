@@ -24,7 +24,7 @@ if Rails.env.development? # Only run in development environment!
       date = Date.current + days
       Event.create(
         performer: "Performer #{index + 1}",
-        when: DateTime.new(date.year, date.month, date.day, 20, 00, 00),
+        scheduled_at: DateTime.new(date.year, date.month, date.day, 20, 00, 00),
         content: "This is the event content for Performer #{index + 1}"
       )
     end
