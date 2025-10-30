@@ -44,6 +44,11 @@ RSpec.describe 'Events', type: :system do
       end
     end
 
-    xit 'should not allow past events to be deleted'
+    it 'should not display delete link for past events' do
+      visit events_path
+      within 'table.past tbody tr' do
+        expect(page).not_to have_link('Delete')
+      end
+    end
   end
 end
