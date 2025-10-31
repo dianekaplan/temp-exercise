@@ -1,9 +1,11 @@
 - show_delete = local_assigns.fetch(:show_delete, true)
+- show_edit = local_assigns.fetch(:show_edit, true)
 %tr
   %td= event.scheduled_at.in_time_zone('Eastern Time (US & Canada)').strftime('%m/%d/%Y %I:%M %p')
   %td= event.performer
   %td= event.content
   %td
+    - if show_edit
+      = link_to 'Edit', edit_event_path(event), class: 'btn btn-sm btn-primary'
     - if show_delete
-      = link_to 'Delete', event_path(event), data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' }
-    //TODO: add edit link after edit UI is completed
+      = link_to 'Delete', event_path(event), data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' }, class: 'btn btn-sm btn-danger'

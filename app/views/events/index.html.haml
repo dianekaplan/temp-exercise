@@ -22,4 +22,4 @@
       %th
   %tbody
     - @past_events.each do |event|
-      = render partial: 'row', locals: { event: event, show_delete: false  }
+      = render partial: 'row', locals: { event: event, show_edit: false, show_delete: false }

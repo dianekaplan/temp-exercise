@@ -51,4 +51,44 @@ RSpec.describe 'Events', type: :system do
       end
     end
   end
+
+  describe '#edit' do
+    it 'successfully updates a future event with valid data' do
+      visit events_path
+      within 'table.future tbody tr' do
+        click_on 'Edit'
+      end
+
+      expect(page).to have_content('Edit Event')
+
+      fill_in 'Performer', with: 'Updated Performer'
+      fill_in 'Content', with: 'Updated content for the event'
+      click_on 'Update Event'
+
+      expect(page).to have_content('Successfully updated event')
+      expect(page).to have_content('Updated Performer')
+      expect(page).to have_content('Updated content for the event')
+    end
+
+    it 'shows validation errors when updating with invalid data' do
+      visit events_path
+      within 'table.future tbody tr' do
+        click_on 'Edit'
+      end
+
+      fill_in 'Performer', with: ''
+      fill_in 'Content', with: ''
+      click_on 'Update Event'
+
+      expect(page).to have_content("can't be blank")
+      expect(page).to have_content('Edit Event')
+    end
+
+    it 'does not display edit link for past events' do
+      visit events_path
+      within 'table.past tbody tr' do
+        expect(page).not_to have_link('Edit')
+      end
+    end
+  end
 end
