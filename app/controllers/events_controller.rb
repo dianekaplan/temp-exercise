@@ -3,7 +3,8 @@ class EventsController < ApplicationController
   before_action :get_event, only: [ :edit, :update, :destroy ]
 
   def index
-    @future_events, @past_events = Event.order(:scheduled_at).partition { |e| e.scheduled_at.future? }
+    @future_events = Event.future.order(:scheduled_at)
+    @past_events = Event.past.order(:scheduled_at)
   end
 
   def edit

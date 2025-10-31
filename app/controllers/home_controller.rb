@@ -1,5 +1,5 @@
 class HomeController < ApplicationController
   def index
-    @events = Event.all
+    @future_events = Event.future.order(:scheduled_at)
   end
 end
